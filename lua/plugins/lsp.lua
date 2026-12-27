@@ -22,8 +22,8 @@ return {
             vim.api.nvim_create_autocmd("LspAttach", {
                 group = vim.api.nvim_create_augroup("javisasan_lsp", { clear = true }),
                 callback = function(ev)
-                    vim.keymap.set("n", "gd", vim.lsp.buf.definition,
-                        { buffer = ev.buf, desc = "Ir a la definición" })
+                    -- Atajos: lua/javisasan/lsp_remap.lua
+                    require("javisasan.lsp_remap").setup(ev.buf)
 
                     -- Autocompletado nativo
                     local client = vim.lsp.get_client_by_id(ev.data.client_id)
