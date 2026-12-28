@@ -11,6 +11,15 @@ return {
             local telescope = require("telescope")
             local builtin = require("telescope.builtin")
 
+            -- Para buscar también en ficheros ocultos (.env) y en los ignorados por git (vendor): { "--hidden", "--no-ignore" }
+            local rg_args = {}
+
+            -- Carpetas descartadas: añadir o quitar de la lista
+            for _, dir in ipairs({ "node_modules", "vendor", "target", "__pycache__", ".git", ".venv" }) do
+            --for _, dir in ipairs({ "node_modules", ".git" }) do
+                vim.list_extend(rg_args, { "--glob", "!**/" .. dir .. "/**" })
+            end
+
             telescope.setup({
                 defaults = {
                     prompt_prefix = "  ",
@@ -28,14 +37,23 @@ return {
                         height = 0.80,
                     },
 
-                    file_ignore_patterns = {
-                        ".git/",
-                        "node_modules/",
-                        "vendor/",
-                        "target/",
-                        "__pycache__/",
-                        ".venv/",
+                    -- Desactivado: compara fichero a fichero y es lento en proyectos grandes
+                    -- file_ignore_patterns = {
+                    --     ".git/",
+                    --     "node_modules/",
+                    --     "vendor/",
+                    --     "target/",
+                    --     "__pycache__/",
+                    --     ".venv/",
+                    -- },
+                },
+
+                pickers = {
+                    find_files = {
+                        find_command = vim.list_extend({ "rg", "--files", "--color", "never" }, rg_args),
                     },
+                    live_grep = { additional_args = rg_args },
+                    grep_string = { additional_args = rg_args },
                 },
             })
 

@@ -24,7 +24,7 @@ opt.hlsearch = true
 opt.incsearch = true
 
 -- Interfaz
---opt.termguicolors = true
+opt.termguicolors = true
 --opt.signcolumn = "yes"
 --opt.cursorline = true
 --opt.wrap = false

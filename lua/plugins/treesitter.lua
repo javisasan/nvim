@@ -26,6 +26,11 @@ return {
                 group = vim.api.nvim_create_augroup("javisasan_treesitter", { clear = true }),
                 callback = function(ev)
                     pcall(vim.treesitter.start, ev.buf)
+
+                    -- El sangrado de PHP necesita la sintaxis clásica, que Treesitter desactiva
+                    if vim.bo[ev.buf].filetype == "php" then
+                        vim.bo[ev.buf].syntax = "php"
+                    end
                 end,
             })
         end,

@@ -25,11 +25,11 @@ return {
                     -- Atajos: lua/javisasan/lsp_remap.lua
                     require("javisasan.lsp_remap").setup(ev.buf)
 
-                    -- Autocompletado nativo
-                    local client = vim.lsp.get_client_by_id(ev.data.client_id)
-                    if client and client:supports_method("textDocument/completion") then
-                        vim.lsp.completion.enable(true, client.id, ev.buf, { autotrigger = true })
-                    end
+                    -- Autocompletado nativo (sustituido por blink.cmp)
+                    -- local client = vim.lsp.get_client_by_id(ev.data.client_id)
+                    -- if client and client:supports_method("textDocument/completion") then
+                    --     vim.lsp.completion.enable(true, client.id, ev.buf, { autotrigger = true })
+                    -- end
                 end,
             })
 
