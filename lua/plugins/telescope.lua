@@ -49,6 +49,10 @@ return {
                 },
 
                 pickers = {
+                    buffers = {
+                        sort_mru = true,              -- El más reciente arriba
+                        ignore_current_buffer = true, -- No mostrar el archivo actual
+                    },
                     find_files = {
                         find_command = vim.list_extend({ "rg", "--files", "--color", "never" }, rg_args),
                     },
@@ -70,8 +74,16 @@ return {
                 { desc = "Buscar palabra actual" })
 
             -- Listar buffers abiertos
-            vim.keymap.set("n", "<leader>fb", builtin.buffers,
-                { desc = "Buscar buffers" })
+            vim.keymap.set("n", "<leader>fb", function()
+                -- Quitar de la lista los archivos vacíos (sin nombre y sin cambios)
+                for _, buf in ipairs(vim.api.nvim_list_bufs()) do
+                    if vim.bo[buf].buflisted and vim.bo[buf].buftype == ""
+                        and vim.api.nvim_buf_get_name(buf) == "" and not vim.bo[buf].modified then
+                        vim.bo[buf].buflisted = false
+                    end
+                end
+                builtin.buffers()
+            end, { desc = "Buscar buffers" })
 
             -- Archivos recientes
             vim.keymap.set("n", "<leader>fr", builtin.oldfiles,
