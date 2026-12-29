@@ -5,6 +5,7 @@ local map = vim.keymap.set
 map("n", "<leader>t", vim.cmd.Ex)
 map("n", "<leader>w", "<cmd>write<cr>", { desc = "Guardar archivo" })
 map("n", "<leader>q", ":q<CR>")
+map("n", "<leader>Q", ":bd<CR>")
 map("n", "<leader>j", "10j")
 map("n", "<leader>k", "10k")
 map("n", "<leader>;", "$a;<Esc>")

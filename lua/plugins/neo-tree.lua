@@ -12,6 +12,12 @@ return {
             { "<leader>e", "<cmd>Neotree toggle<cr>", desc = "Árbol de archivos" },
         },
         opts = {
+            window = {
+                mappings = {
+                    ["l"] = "open",       -- Abrir archivo o carpeta
+                    ["h"] = "close_node", -- Cerrar carpeta
+                },
+            },
             filesystem = {
                 follow_current_file = { enabled = true }, -- Señalar el archivo abierto
                 filtered_items = {
